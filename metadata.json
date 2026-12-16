@@ -1,0 +1,8 @@
+{
+  "name": "Remix Retro Block Puzzle",
+  "description": "Enjoy the classic, authentic block-stacking puzzle experience with modern controls and timeless gameplay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

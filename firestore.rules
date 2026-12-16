@@ -1,0 +1,131 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.displayName is string &&
+             data.displayName.size() >= 1 &&
+             data.displayName.size() <= 60 &&
+             data.bestScore is int && data.bestScore >= 0 && data.bestScore <= 100000000 &&
+             data.bestLines is int && data.bestLines >= 0 && data.bestLines <= 1000000 &&
+             data.maxLevel is int && data.maxLevel >= 1 && data.maxLevel <= 99 &&
+             data.gamesPlayed is int && data.gamesPlayed >= 0 && data.gamesPlayed <= 1000000 &&
+             data.totalLines is int && data.totalLines >= 0 && data.totalLines <= 10000000 &&
+             data.totalTetrises is int && data.totalTetrises >= 0 && data.totalTetrises <= 10000000 &&
+             data.totalTSpins is int && data.totalTSpins >= 0 && data.totalTSpins <= 10000000 &&
+             data.soundEnabled is bool &&
+             data.hapticsEnabled is bool &&
+             data.ghostPieceEnabled is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidGameRun(data, userId) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.score is int && data.score >= 0 && data.score <= 100000000 &&
+             data.lines is int && data.lines >= 0 && data.lines <= 100000 &&
+             data.level is int && data.level >= 1 && data.level <= 99 &&
+             data.tetrises is int && data.tetrises >= 0 && data.tetrises <= 10000 &&
+             data.tSpins is int && data.tSpins >= 0 && data.tSpins <= 10000 &&
+             data.maxCombo is int && data.maxCombo >= 0 && data.maxCombo <= 10000 &&
+             data.durationSec is int && data.durationSec >= 0 && data.durationSec <= 86400 &&
+             data.mode is string && data.mode in ['MARATHON', 'SPRINT_40'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'bestScore', 'bestLines', 'maxLevel',
+                         'gamesPlayed', 'totalLines', 'totalTetrises', 'totalTSpins',
+                         'soundEnabled', 'hapticsEnabled', 'ghostPieceEnabled',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'bestScore', 'bestLines', 'maxLevel',
+                         'gamesPlayed', 'totalLines', 'totalTetrises', 'totalTSpins',
+                         'soundEnabled', 'hapticsEnabled', 'ghostPieceEnabled',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'bestScore', 'bestLines', 'maxLevel', 'gamesPlayed',
+                           'totalLines', 'totalTetrises', 'totalTSpins', 'updatedAt'
+                         ]) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'soundEnabled', 'hapticsEnabled', 'ghostPieceEnabled', 'updatedAt'
+                         ]) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /runs/{runId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(runId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(runId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'score', 'lines', 'level', 'tetrises',
+                           'tSpins', 'maxCombo', 'durationSec', 'mode', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'score', 'lines', 'level', 'tetrises',
+                           'tSpins', 'maxCombo', 'durationSec', 'mode', 'createdAt'
+                         ]) &&
+                         isValidGameRun(incoming(), userId);
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(runId);
+      }
+    }
+  }
+}

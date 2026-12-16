@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">TetraRush</string>
+    <string name="auth_headline">TETRARUSH</string>
+    <string name="auth_tagline">Gerçek SRS döndürme, T-Spin, Hold ve 7-Bag sistemiyle klasik arcade heyecanı.</string>
+    <string name="auth_cloud_note">Skorlarını, rekorlarını ve oyun geçmişini bulutta saklamak için Google hesabınla giriş yap.</string>
+    <string name="sign_in_google">Google ile Giriş Yap</string>
+    <string name="signing_in">Giriş yapılıyor…</string>
+    <string name="sign_out">Çıkış Yap</string>
+
+    <string name="nav_play">Oyna</string>
+    <string name="nav_scores">Skorlar</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <string name="mode_marathon">Maraton</string>
+    <string name="mode_marathon_desc">Klasik sonsuz mod • Hız her 10 satırda artar</string>
+    <string name="mode_sprint_40">40 Satır Sprint</string>
+    <string name="mode_sprint_desc">En kısa sürede 40 satır temizle</string>
+
+    <string name="start_game">OYUNA BAŞLA</string>
+    <string name="resume_game">DEVAM ET</string>
+    <string name="restart_game">YENİDEN BAŞLA</string>
+    <string name="change_mode">MOD DEĞİŞTİR</string>
+    <string name="pause_game">Duraklat</string>
+
+    <string name="label_score">SKOR</string>
+    <string name="label_best">REKOR</string>
+    <string name="label_level">SEVİYE</string>
+    <string name="label_lines">SATIR</string>
+    <string name="label_remaining">KALAN</string>
+    <string name="label_time">SÜRE</string>
+    <string name="label_hold">TUT</string>
+    <string name="label_next">SIRADAKİ</string>
+
+    <string name="paused_title">OYUN DURAKLATILDI</string>
+    <string name="game_over_title">OYUN BİTTİ</string>
+    <string name="sprint_victory_title">40 SATIR TAMAMLANDI!</string>
+    <string name="new_record_badge">YENİ REKOR!</string>
+
+    <string name="btn_hold">TUT</string>
+    <string name="btn_hard_drop">SERT</string>
+    <string name="btn_rotate_ccw">Sola Döndür</string>
+    <string name="btn_rotate_cw">Sağa Döndür</string>
+    <string name="btn_move_left">Sola Git</string>
+    <string name="btn_move_right">Sağa Git</string>
+    <string name="btn_soft_drop">Aşağı İndir</string>
+
+    <string name="scores_header">Kariyer &amp; Skorlar</string>
+    <string name="scores_empty_title">Henüz tamamlanmış oyun yok</string>
+    <string name="scores_empty_desc">İlk oyununu tamamla, skorların ve istatistiklerin burada görünsün.</string>
+    <string name="filter_all">Tümü</string>
+
+    <string name="settings_header">Ayarlar &amp; Profil</string>
+    <string name="setting_sound">Ses Efektleri</string>
+    <string name="setting_sound_desc">Arcade sentetik blok ve satır temizleme sesleri</string>
+    <string name="setting_music">Arka Plan Müziği</string>
+    <string name="setting_music_desc">4 özgün ve duygusal retro oyun müziği</string>
+    <string name="setting_music_styles">Müzik Tarzları &amp; Parçalar</string>
+    <string name="music_on">Müzik Açık</string>
+    <string name="music_off">Müzik Kapalı</string>
+    <string name="next_track">Sıradaki Parça</string>
+    <string name="preview_play">Dinle</string>
+    <string name="preview_stop">Durdur</string>
+    <string name="setting_haptics">Titreşim Geri Bildirimi</string>
+    <string name="setting_haptics_desc">Sert bırakma ve satır temizlemede dokunsal tepki</string>
+    <string name="setting_ghost">Hayalet Parça</string>
+    <string name="setting_ghost_desc">Bloğun düşeceği konumu tahta üzerinde göster</string>
+</resources>

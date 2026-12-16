@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player profile, career Tetris statistics, and gameplay preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown in stats."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest single-run score achieved by the player."
+        },
+        "bestLines": {
+          "type": "integer",
+          "description": "Highest lines cleared in a single run."
+        },
+        "maxLevel": {
+          "type": "integer",
+          "description": "Highest level reached."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total completed games."
+        },
+        "totalLines": {
+          "type": "integer",
+          "description": "Cumulative lines cleared across all games."
+        },
+        "totalTetrises": {
+          "type": "integer",
+          "description": "Cumulative 4-line Tetris clears."
+        },
+        "totalTSpins": {
+          "type": "integer",
+          "description": "Cumulative T-Spin clears."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether arcade sound effects are enabled."
+        },
+        "hapticsEnabled": {
+          "type": "boolean",
+          "description": "Whether haptic feedback is enabled."
+        },
+        "ghostPieceEnabled": {
+          "type": "boolean",
+          "description": "Whether ghost piece landing preview is shown."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "bestScore",
+        "bestLines",
+        "maxLevel",
+        "gamesPlayed",
+        "totalLines",
+        "totalTetrises",
+        "totalTSpins",
+        "soundEnabled",
+        "hapticsEnabled",
+        "ghostPieceEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRun": {
+      "title": "GameRun",
+      "description": "Completed Tetris game run history entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this game run."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Final run score."
+        },
+        "lines": {
+          "type": "integer",
+          "description": "Total lines cleared in this run."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Final level reached in this run."
+        },
+        "tetrises": {
+          "type": "integer",
+          "description": "Number of 4-line Tetris clears in this run."
+        },
+        "tSpins": {
+          "type": "integer",
+          "description": "Number of T-Spin clears in this run."
+        },
+        "maxCombo": {
+          "type": "integer",
+          "description": "Longest consecutive line clear combo in this run."
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Run duration in seconds."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["MARATHON", "SPRINT_40"],
+          "description": "Game mode identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when run was recorded (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "score",
+        "lines",
+        "level",
+        "tetrises",
+        "tSpins",
+        "maxCombo",
+        "durationSec",
+        "mode",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Tetris career profile, best scores, and settings."
+    },
+    "/users/{userId}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/GameRun" },
+      "description": "Immutable history of completed Tetris runs for the user."
+    }
+  }
+}
